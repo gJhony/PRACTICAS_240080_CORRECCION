@@ -2,23 +2,23 @@
 
 ## Documentación publicada
 
-Todo el material se generó/actualizó a partir del respaldo **[`backups/practica04jeje.sql`](backups/practica04jeje.sql)** del esquema `db_test_7b`.
+Todo el material se generó/actualizó a partir del respaldo **[`backups/practica04jeje.sql`](https://github.com/gJhony/PRACTICAS_240080_CORRECCION/blob/Practica04/Practicas04/backups/practica04jeje.sql)** del esquema `db_test_7b`.
 
 | Recurso | Descripción | Enlace |
 |---|---|---|
-| **Modelo EER interactivo** | Modelo relacional con 25 tablas, atributos, PK/FK/UQ, relaciones y búsqueda. Cada tabla muestra sus totales. | [Abrir modelo interactivo](docs/modelo_eer_diccionario_final2.html) |
-| **Diccionario de datos completo (HTML)** | Las 190 columnas, tipos, nulidad, defaults, claves, referencias y filas de cada tabla. | [Ver diccionario HTML](docs/diccionario_final.html) |
-| **Diccionario de datos (Markdown)** | Misma información en formato Markdown. | [Ver diccionario MD](docs/diccionario_final.md) |
-| **Mapa relacional** | Vista estática de las 25 tablas y sus relaciones. | [Ver SVG](docs/assets/mapa_relacional_final.svg) |
-| **Portada** | Índice de la práctica. | [Abrir portada](docs/index.html) |
+| **Modelo EER interactivo** | Modelo relacional con 25 tablas, atributos, PK/FK/UQ, relaciones y búsqueda. Cada tabla muestra sus totales. | [Abrir modelo interactivo](https://gjhony.github.io/PRACTICAS_240080_CORRECCION/modelo_eer_diccionario_final2.html) |
+| **Diccionario de datos completo (HTML)** | Las 190 columnas, tipos, nulidad, defaults, claves, referencias y filas de cada tabla. | [Ver diccionario HTML](https://gjhony.github.io/PRACTICAS_240080_CORRECCION/diccionario_final.html) |
+| **Diccionario de datos (Markdown)** | Misma información en formato Markdown. | [Ver diccionario MD](https://github.com/gJhony/PRACTICAS_240080_CORRECCION/blob/Practica04/Practicas04/docs/diccionario_final.md) |
+| **Mapa relacional** | Vista estática de las 25 tablas y sus relaciones. | [Ver SVG](https://gjhony.github.io/PRACTICAS_240080_CORRECCION/assets/mapa_relacional_final.svg) |
+| **Portada** | Índice de la práctica. | [Abrir portada](https://gjhony.github.io/PRACTICAS_240080_CORRECCION/) |
 
-> Para ver **los totales de cada tabla** de forma rápida, abre el [diccionario HTML](docs/diccionario_final.html): trae resumen por dominio y el detalle de cada tabla con "Filas en respaldo".
+> Para ver **los totales de cada tabla** de forma rápida, abre el [diccionario HTML](https://gjhony.github.io/PRACTICAS_240080_CORRECCION/diccionario_final.html): trae resumen por dominio y el detalle de cada tabla con "Filas en respaldo".
 
 ### Mapa relacional
 
-<img src="docs/assets/mapa_relacional_final.svg" alt="Mapa relacional de db_test_7b con 25 tablas agrupadas en núcleo, operación, detalles y catálogos" width="100%">
+<img src="https://gjhony.github.io/PRACTICAS_240080_CORRECCION/assets/mapa_relacional_final.svg" alt="Mapa relacional de db_test_7b con 25 tablas agrupadas en núcleo, operación, detalles y catálogos" width="100%">
 
-> Para explorar relaciones, atributos, filtros y totales por tabla, abre el [modelo interactivo](docs/modelo_eer_diccionario_final2.html).
+> Para explorar relaciones, atributos, filtros y totales por tabla, abre el [modelo interactivo](https://gjhony.github.io/PRACTICAS_240080_CORRECCION/modelo_eer_diccionario_final2.html).
 
 ## Alcance del respaldo `practica04jeje.sql`
 
@@ -71,7 +71,7 @@ Los conteos describen el contenido del archivo SQL; no representan una consulta 
 | `tbd_user_payment_methods` | Detalles | 11 | `id_user_payment_method` | 2 | 15 |
 | `tbd_users_wishlist_products` | Detalles | 5 | `id_user_wishlist_product` · `id_product` | 1 | 5 |
 
-Para el detalle de cada columna (tipo SQL, nulidad, valor predeterminado, clave y referencia), abre el [diccionario completo](docs/diccionario_final.html).
+Para el detalle de cada columna (tipo SQL, nulidad, valor predeterminado, clave y referencia), abre el [diccionario completo](https://gjhony.github.io/PRACTICAS_240080_CORRECCION/diccionario_final.html).
 
 ## Descripción general
 
@@ -96,9 +96,9 @@ Esta práctica documenta una base de datos relacional para un sistema de comerci
 
 | Recurso | Descripción | Enlace |
 |---|---|---|
-| Modelo final4 | Modelo interactivo de una versión anterior del esquema. | [Abrir final4](docs/archify/final4_model.html) |
-| Modelo final3 | Versión previa del modelo. | [Abrir final3](docs/archify/final3_model.html) |
-| Página final (histórica) | Versión interactiva anterior. | [Abrir page_final](docs/page_final.html) |
+| Modelo final4 | Modelo interactivo de una versión anterior del esquema. | [Abrir final4](https://gjhony.github.io/PRACTICAS_240080_CORRECCION/archify/final4_model.html) |
+| Modelo final3 | Versión previa del modelo. | [Abrir final3](https://gjhony.github.io/PRACTICAS_240080_CORRECCION/archify/final3_model.html) |
+| Página final (histórica) | Versión interactiva anterior. | [Abrir page_final](https://gjhony.github.io/PRACTICAS_240080_CORRECCION/page_final.html) |
 
 ## Estructura del proyecto
 
@@ -125,3 +125,5 @@ Practicas04/
 ## Nota
 
 Los conteos de filas corresponden al contenido del respaldo `.sql`, no a una consulta en vivo al servidor MySQL.
+
+> Sitio publicado (GitHub Pages): https://gjhony.github.io/PRACTICAS_240080_CORRECCION/
