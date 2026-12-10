@@ -2,12 +2,12 @@
 
 ## Documentación publicada
 
-Todo el material se generó/actualizó a partir del respaldo **[`backups/practica04jeje.sql`](https://github.com/gJhony/PRACTICAS_240080_CORRECCION/blob/Practica04/Practicas04/backups/practica04jeje.sql)** del esquema `db_test_7b`.
+Todo el material se generó/actualizó a partir del respaldo **[`backups/practica04jeje.sql`](https://github.com/gJhony/PRACTICAS_240080_CORRECCION/blob/Practica04/Practicas04/backups/db_test_7b.sql)** del esquema `db_test_7b`.
 
 | Recurso | Descripción | Enlace |
 |---|---|---|
 | **Modelo EER interactivo** | Modelo relacional con 25 tablas, atributos, PK/FK/UQ, relaciones y búsqueda. Cada tabla muestra sus totales. | [Abrir modelo interactivo](https://gjhony.github.io/PRACTICAS_240080_CORRECCION/modelo_eer_diccionario_final2.html) |
-| **Diccionario de datos completo (HTML)** | Las 190 columnas, tipos, nulidad, defaults, claves, referencias y filas de cada tabla. | [Ver diccionario HTML](https://gjhony.github.io/PRACTICAS_240080_CORRECCION/diccionario_final.html) |
+| **Diccionario de datos completo (HTML)** | Las 190 columnas, tipos, nulidad, defaults, claves, referencias y filas de cada tabla. | [Ver diccionario HTML]([https://gjhony.github.io/PRACTICAS_240080_CORRECCION/diccionario_final.html](https://gjhony.github.io/PRACTICAS_240080_CORRECCION/)) |
 | **Diccionario de datos (Markdown)** | Misma información en formato Markdown. | [Ver diccionario MD](https://github.com/gJhony/PRACTICAS_240080_CORRECCION/blob/Practica04/Practicas04/docs/diccionario_final.md) |
 | **Mapa relacional** | Vista estática de las 25 tablas y sus relaciones. | [Ver SVG](https://gjhony.github.io/PRACTICAS_240080_CORRECCION/assets/mapa_relacional_final.svg) |
 | **Portada** | Índice de la práctica. | [Abrir portada](https://gjhony.github.io/PRACTICAS_240080_CORRECCION/) |
