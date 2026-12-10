@@ -18,7 +18,7 @@ Todo el material se generó/actualizó a partir del respaldo **[`backups/practic
 
 <img src="https://gjhony.github.io/PRACTICAS_240080_CORRECCION/assets/mapa_relacional_final.svg" alt="Mapa relacional de db_test_7b con 25 tablas agrupadas en núcleo, operación, detalles y catálogos" width="100%">
 
-> Para explorar relaciones, atributos, filtros y totales por tabla, abre el [modelo interactivo](https://gjhony.github.io/PRACTICAS_240080_CORRECCION/modelo_eer_diccionario_final2.html).
+> Para explorar relaciones, atributos, filtros y totales por tabla, abre el https://gjhony.github.io/PRACTICAS_240080_CORRECCION/diccionario_final.html
 
 ## Alcance del respaldo `practica04jeje.sql`
 
