@@ -1,11 +1,11 @@
 # Diccionario de datos — `db_test_7b`
 
-> Generado desde `backups/practica04jeje.sql`. Documento actualizado con la estructura y conteos del respaldo más reciente.
+> Generado desde `backups/db_test_7b.sql`. Documento actualizado con la estructura y conteos del respaldo más reciente.
 
 - **Tablas:** 25
 - **Columnas:** 190
 - **Claves foráneas:** 33
-- **Filas (respaldo):** 134,493
+- **Filas (respaldo):** 79,811
 - **Triggers:** 72
 - **Vistas:** 31
 - **Procedimientos:** 1
@@ -37,7 +37,7 @@
 
 ### `tb_people`
 
-- Columnas: 12 | PK: id_people | FK: 1 | Filas: 10,015
+- Columnas: 12 | PK: id_people | FK: 1 | Filas: 10012
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
@@ -56,7 +56,7 @@
 
 ### `tb_products`
 
-- Columnas: 12 | PK: id_product | FK: 0 | Filas: 7,050
+- Columnas: 12 | PK: id_product | FK: 0 | Filas: 7000
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
@@ -75,7 +75,7 @@
 
 ### `tb_user_addresses`
 
-- Columnas: 12 | PK: id_user_adress | FK: 1 | Filas: 15
+- Columnas: 12 | PK: id_user_adress | FK: 1 | Filas: 5
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
@@ -94,7 +94,7 @@
 
 ### `tb_users`
 
-- Columnas: 9 | PK: id_user | FK: 0 | Filas: 10,015
+- Columnas: 9 | PK: id_user | FK: 0 | Filas: 10012
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
@@ -110,9 +110,9 @@
 
 ## Operación y pagos
 
-### `tb_buyer_orders`
+### `tb_orders`
 
-- Columnas: 8 | PK: id_buyer_order | FK: 1 | Filas: 15
+- Columnas: 8 | PK: id_buyer_order | FK: 1 | Filas: 5
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
@@ -127,7 +127,7 @@
 
 ### `tb_carts`
 
-- Columnas: 5 | PK: id_carts | FK: 1 | Filas: 8
+- Columnas: 5 | PK: id_carts | FK: 1 | Filas: 5
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
@@ -139,7 +139,7 @@
 
 ### `tb_logs`
 
-- Columnas: 7 | PK: id_logs | FK: 0 | Filas: 86,977
+- Columnas: 7 | PK: id_logs | FK: 0 | Filas: 45568
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
@@ -153,7 +153,7 @@
 
 ### `tb_order_cancellations`
 
-- Columnas: 7 | PK: id_order_cancellation | FK: 1 | Filas: 6
+- Columnas: 7 | PK: id_order_cancellation | FK: 1 | Filas: 2
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
@@ -167,20 +167,36 @@
 
 ### `tb_order_returns`
 
-- Columnas: 6 | PK: id_return | FK: 2 | Filas: 3
+- Columnas: 6 | PK: id_return | FK: 2 | Filas: 1
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
 | `id_return` | `int` | NO | — | PK | — |
-| `id_buyer_order` | `int unsigned` | NO | — | FK | tb_buyer_orders.id_buyer_order |
+| `id_buyer_order` | `int unsigned` | NO | — | FK | tb_orders.id_buyer_order |
 | `id_user` | `int` | NO | — | FK | tb_users.id_user |
 | `reason` | `text` | NO | — | — | — |
 | `status` | `enum('requested','approved','rejected','completed')` | Sí | 'requested' | — | — |
 | `created_at` | `timestamp` | Sí | CURRENT_TIMESTAMP | — | — |
 
+### `tb_refunds`
+
+- Columnas: 9 | PK: ID | FK: 2 | Filas: 1
+
+| Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
+|---|---|---|---|---|---|
+| `ID` | `bigint unsigned` | NO | — | PK | — |
+| `payment_ID` | `bigint unsigned` | NO | — | UQ, FK | tb_payments.id_payment |
+| `return_ID` | `bigint unsigned` | NO | — | UQ, FK | tb_order_returns.id_return |
+| `amount` | `decimal(12,2)` | NO | — | — | — |
+| `refund_status` | `enum('Pending','Processing','Succeeded','Failed')` | NO | — | UQ | — |
+| `reason` | `varchar(500)` | Sí | NULL | — | — |
+| `refunded_at` | `datetime` | Sí | NULL | — | — |
+| `created_at` | `datetime` | NO | CURRENT_TIMESTAMP | — | — |
+| `updated_at` | `datetime` | Sí | NULL | — | — |
+
 ### `tb_payment_methods`
 
-- Columnas: 8 | PK: id_payment_method | FK: 2 | Filas: 5
+- Columnas: 8 | PK: id_payment_method | FK: 2 | Filas: 0
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
@@ -195,7 +211,7 @@
 
 ### `tb_payment_transactions`
 
-- Columnas: 7 | PK: id_transaction | FK: 1 | Filas: 30
+- Columnas: 7 | PK: id_transaction | FK: 1 | Filas: 12
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
@@ -209,12 +225,12 @@
 
 ### `tb_payments`
 
-- Columnas: 7 | PK: id_payment | FK: 2 | Filas: 30
+- Columnas: 7 | PK: id_payment | FK: 2 | Filas: 10
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
 | `id_payment` | `int` | NO | — | PK | — |
-| `id_buyer_order` | `int unsigned` | NO | — | FK | tb_buyer_orders.id_buyer_order |
+| `id_buyer_order` | `int unsigned` | NO | — | FK | tb_orders.id_buyer_order |
 | `id_user_payment_method` | `bigint unsigned` | NO | — | FK | tbd_user_payment_methods.id_user_payment_method |
 | `amount` | `decimal(10,2)` | NO | — | — | — |
 | `currency` | `varchar(10)` | Sí | 'MXN' | — | — |
@@ -223,13 +239,13 @@
 
 ### `tb_shipments`
 
-- Columnas: 9 | PK: id_shipment | FK: 3 | Filas: 15
+- Columnas: 9 | PK: id_shipment | FK: 3 | Filas: 5
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
 | `id_shipment` | `int` | NO | — | PK | — |
-| `id_buyer_order` | `int unsigned` | NO | — | FK | tb_buyer_orders.id_buyer_order |
-| `id_carrier` | `int` | NO | — | FK | tbc_shipping_carriers.id_carrier |
+| `id_buyer_order` | `int unsigned` | NO | — | FK | tb_orders.id_buyer_order |
+| `id_carrier` | `int` | NO | ? | ? | ? |
 | `id_user_adress` | `bigint unsigned` | NO | — | FK | tb_user_addresses.id_user_adress |
 | `tracking_number` | `varchar(100)` | Sí | NULL | UQ | — |
 | `shipping_cost` | `decimal(10,2)` | Sí | '0.00' | — | — |
@@ -241,7 +257,7 @@
 
 ### `tbd_address_components`
 
-- Columnas: 8 | PK: id_address_component | FK: 2 | Filas: 40
+- Columnas: 8 | PK: id_address_component | FK: 2 | Filas: 35
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
@@ -256,7 +272,7 @@
 
 ### `tbd_cancellation_items`
 
-- Columnas: 8 | PK: id_cancellation_item | FK: 2 | Filas: 6
+- Columnas: 8 | PK: id_cancellation_item | FK: 2 | Filas: 2
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
@@ -271,7 +287,7 @@
 
 ### `tbd_carts_items`
 
-- Columnas: 5 | PK: id_cart, id_provider, id_product | FK: 2 | Filas: 31
+- Columnas: 5 | PK: id_cart, id_provider, id_product | FK: 2 | Filas: 22
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
@@ -283,12 +299,12 @@
 
 ### `tbd_order_items`
 
-- Columnas: 9 | PK: id_order_item | FK: 3 | Filas: 0
+- Columnas: 9 | PK: id_order_item | FK: 3 | Filas: 22
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
 | `id_order_item` | `int unsigned` | NO | — | PK | — |
-| `id_order_seller` | `int unsigned` | NO | — | FK | tb_buyer_orders.id_buyer_order |
+| `id_order_seller` | `int unsigned` | NO | — | FK | tb_orders.id_buyer_order |
 | `id_product` | `int` | NO | — | — | — |
 | `id_provider` | `int` | NO | — | FK | tbd_products_users_providers.id_product_user_provider, tbd_products_users_providers.id_product_user_provider |
 | `product_name` | `varchar(255)` | NO | — | — | — |
@@ -299,7 +315,7 @@
 
 ### `tbd_products_categories`
 
-- Columnas: 5 | PK: id_product, id_category | FK: 2 | Filas: 13,102
+- Columnas: 5 | PK: id_product, id_category | FK: 2 | Filas: 7000
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
@@ -311,7 +327,7 @@
 
 ### `tbd_products_users_providers`
 
-- Columnas: 7 | PK: id_product_user_provider, id_product | FK: 2 | Filas: 7,000
+- Columnas: 7 | PK: id_product_user_provider, id_product | FK: 2 | Filas: 20
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
@@ -325,7 +341,7 @@
 
 ### `tbd_return_items`
 
-- Columnas: 5 | PK: id_return_item | FK: 2 | Filas: 3
+- Columnas: 5 | PK: id_return_item | FK: 2 | Filas: 1
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
@@ -337,7 +353,7 @@
 
 ### `tbd_user_payment_methods`
 
-- Columnas: 11 | PK: id_user_payment_method | FK: 2 | Filas: 15
+- Columnas: 11 | PK: id_user_payment_method | FK: 2 | Filas: 5
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
@@ -355,7 +371,7 @@
 
 ### `tbd_users_wishlist_products`
 
-- Columnas: 5 | PK: id_user_wishlist_product, id_product | FK: 1 | Filas: 5
+- Columnas: 5 | PK: id_user_wishlist_product, id_product | FK: 1 | Filas: 0
 
 | Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
 |---|---|---|---|---|---|
@@ -379,15 +395,3 @@
 | `status` | `bit(1)` | NO | b'1' | — | — |
 | `creation_date` | `datetime` | NO | — | — | — |
 | `last_update` | `datetime` | NO | — | — | — |
-
-### `tbc_shipping_carriers`
-
-- Columnas: 5 | PK: id_carrier | FK: 0 | Filas: 2
-
-| Columna | Tipo SQL | Nulo | Default | Clave | Referencia |
-|---|---|---|---|---|---|
-| `id_carrier` | `int` | NO | — | PK | — |
-| `name` | `varchar(100)` | NO | — | — | — |
-| `tracking_url_template` | `varchar(255)` | Sí | NULL | — | — |
-| `is_active` | `tinyint(1)` | Sí | '1' | — | — |
-| `created_at` | `timestamp` | Sí | CURRENT_TIMESTAMP | — | — |
