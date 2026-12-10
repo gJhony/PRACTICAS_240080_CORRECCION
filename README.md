@@ -2,7 +2,7 @@
 
 ## Documentación publicada
 
-Todo el material se generó/actualizó a partir del respaldo **[`backups/practica04jeje.sql`](https://github.com/gJhony/PRACTICAS_240080_CORRECCION/blob/Practica04/Practicas04/backups/db_test_7b.sql)** del esquema `db_test_7b`.
+Todo el material se generó/actualizó a partir del respaldo **[`backups/db_test_7b.sql`](https://github.com/gJhony/PRACTICAS_240080_CORRECCION/blob/Practica04/Practicas04/backups/db_test_7b.sql)** del esquema `db_test_7b`.
 
 | Recurso | Descripción | Enlace |
 |---|---|---|
@@ -12,7 +12,7 @@ Todo el material se generó/actualizó a partir del respaldo **[`backups/practic
 | **Mapa relacional** | Vista estática de las 25 tablas y sus relaciones. | [Ver SVG](https://gjhony.github.io/PRACTICAS_240080_CORRECCION/assets/mapa_relacional_final.svg) |
 | **Portada** | Índice de la práctica. | [Abrir portada](https://gjhony.github.io/PRACTICAS_240080_CORRECCION/) |
 
-> Para ver **los totales de cada tabla** de forma rápida, abre el [diccionario HTML](https://gjhony.github.io/PRACTICAS_240080_CORRECCION/diccionario_final.html): trae resumen por dominio y el detalle de cada tabla con "Filas en respaldo".
+> Para ver **los totales de cada tabla** de forma rápida, abre el [diccionario HTML](https://gjhony.github.io/PRACTICAS_240080_CORRECCION/Practicas04/docs/diccionario_final.html): trae resumen por dominio y el detalle de cada tabla con "Filas en respaldo".
 
 ### Mapa relacional
 
