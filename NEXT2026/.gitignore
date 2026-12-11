@@ -1,0 +1,9 @@
+# Sistema / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+*.bak
+
+# OneDrive (archivos en conflicto)
+*-PC.html
+*conflict*
